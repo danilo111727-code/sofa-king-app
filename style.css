@@ -1,0 +1,11 @@
+
+body{font-family:Arial;margin:0;background:#f4f6fb}
+header{background:#3b539b;color:white;text-align:center;padding:20px}
+nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:10px}
+button{padding:10px;border:none;border-radius:8px;background:#3b539b;color:white}
+button.blue{background:#2b7cff}
+.page{display:none;padding:20px}
+.page.active{display:block}
+input,select{display:block;margin:8px 0;padding:8px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #ccc;padding:6px;text-align:center}

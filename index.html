@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sofa King</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+<h1>Sofa King</h1>
+<button onclick="toggleGlobalEdit()">Editar sistema</button>
+</header>
+
+<nav>
+<button onclick="show('painel')">Painel</button>
+<button onclick="show('materiais')">Materiais</button>
+<button onclick="show('orcamento')">Simulação de orçamento</button>
+<button onclick="show('catalogo')">Catálogo</button>
+<button onclick="show('consumo')">Consumo</button>
+</nav>
+
+<section id="painel" class="page active">
+<h2>Painel</h2>
+
+<select id="vendaModelo"></select>
+<input id="vendaValor" type="number" placeholder="Valor venda">
+<button onclick="registrarVenda()">Registrar venda</button>
+
+<h3>Modelo mais vendido</h3>
+<canvas id="chartVendidos"></canvas>
+
+<h3>Modelo mais lucrativo</h3>
+<canvas id="chartLucro"></canvas>
+</section>
+
+<section id="materiais" class="page">
+<h2>Materiais</h2>
+
+<input id="matNome" placeholder="Material">
+<select id="matUnidade"></select>
+<input id="matValor" type="number" placeholder="Valor">
+
+<button onclick="addMaterial()">Salvar material</button>
+
+<h3>Unidades de medida</h3>
+<input id="novaUnidade" placeholder="Nova unidade">
+<button onclick="addUnidade()">Adicionar unidade</button>
+
+<ul id="listaMateriais"></ul>
+</section>
+
+<section id="orcamento" class="page">
+<h2>Simulação de orçamento</h2>
+
+<input id="modeloNome" placeholder="Modelo">
+
+<select id="orcMaterial"></select>
+<input id="orcQtd" type="number" placeholder="Quantidade">
+<span id="orcUnidade"></span>
+
+<button class="blue" onclick="addItem()">Adicionar material</button>
+
+<ul id="orcLista"></ul>
+
+<input id="lucro" type="number" placeholder="Lucro desejado %">
+
+<p>Total: <span id="orcTotal">0</span></p>
+
+<input id="valor10" type="number" placeholder="Valor de 10cm">
+
+<button onclick="salvarModelo()">Salvar orçamento</button>
+</section>
+
+<section id="catalogo" class="page">
+<h2>Catálogo</h2>
+<table id="catalogoTabela">
+<tr><th>Metragem</th><th>Preço</th></tr>
+</table>
+</section>
+
+<section id="consumo" class="page">
+<h2>Consumo</h2>
+
+<select id="consModelo"></select>
+
+<input id="itemConsumo" placeholder="Cadastrar item consumo">
+<button onclick="addConsumoItem()">Adicionar</button>
+
+<table id="consumoTabela"></table>
+
+<button onclick="salvarConsumo()">Salvar</button>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
